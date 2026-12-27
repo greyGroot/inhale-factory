@@ -1,0 +1,11 @@
+{
+  "by": "Serhii Rumiantsev",
+  "prepared": "1e45bc4d-b3bb-42d3-aaa8-2393b532ffec",
+  "reportSha256": "70211ab999ad4ed0b41c4c5dd1e3cb18315387c4c76e394d583112a2fe8a730a",
+  "contractSha256": "961de9d6a7d3c5f66daf639b53dcb0fdec55e148763af9896e272a493ab766e0",
+  "cases": {
+    "public": "83c5a9e46de67b73d725da406d21ae31dafd86799378d78adb4a9c0847348d97",
+    "holdout": "1a8a1429004ef2b86bae2ff110e81b03b3e02a1d91a05f3acef2f691eb68b208"
+  },
+  "at": "2026-12-27T12:12:30.208Z"
+}

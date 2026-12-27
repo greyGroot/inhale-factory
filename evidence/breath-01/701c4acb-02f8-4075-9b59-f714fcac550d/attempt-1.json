@@ -1,0 +1,43 @@
+{
+  "runId": "701c4acb-02f8-4075-9b59-f714fcac550d",
+  "task": "BREATH-01",
+  "baseCommit": "dfd80b81d550df646077d780e14aef39b8c6e64d",
+  "contractSha256": "961de9d6a7d3c5f66daf639b53dcb0fdec55e148763af9896e272a493ab766e0",
+  "configSha256": "7d74baf13bb45a59ce521953f60e411be32f7f78bbfcb435f999ff7160756431",
+  "controllerSha256": {
+    "factory.mjs": "6ca4ba71be519eddab931a390b3f2f8c70a621244d9a4631eda68c62279384b5",
+    "adapters.mjs": "38dbf7a3684153534558135be423d5eb2449c67b587bec0af23e52ee06e379ac",
+    "checks.mjs": "06e8a61edd783efb94b054481aea49b80e27b281c7012ffb11348f04e07f1745",
+    "probe.mjs": "96be4f124ea226a7b2b31c130369d4d0791cbf31248dfc1000d269caebc157a7",
+    "process.mjs": "fd6da1386b99fe915820aea40e78b4e4893abe256f012b820154d9551c0d0d61"
+  },
+  "cases": {
+    "public": "83c5a9e46de67b73d725da406d21ae31dafd86799378d78adb4a9c0847348d97",
+    "holdout": "1a8a1429004ef2b86bae2ff110e81b03b3e02a1d91a05f3acef2f691eb68b208"
+  },
+  "checked": "2026-12-27T12:28:13.422Z",
+  "release": "WAIT_FOR_HUMAN",
+  "name": "attempt-1",
+  "path": "attempt-1.ts",
+  "sha256": "8f279f3e482776de06c0ed9d9ac983a6e8775677dd7899b5200edc2397b010d6",
+  "verdict": "ACCEPTED",
+  "groups": [
+    {
+      "name": "public",
+      "status": "completed",
+      "passed": 10,
+      "total": 10,
+      "ms": 112,
+      "failed": []
+    },
+    {
+      "name": "holdout",
+      "status": "completed",
+      "passed": 15,
+      "total": 15,
+      "ms": 128,
+      "failed": []
+    }
+  ],
+  "evidence": "attempt-1.json"
+}
