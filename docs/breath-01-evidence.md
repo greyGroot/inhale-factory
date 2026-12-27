@@ -46,3 +46,58 @@ original independent review used local links to its inputs.
 
 The public live report omits the local path. The public review uses relative
 links. The run report’s review hash identifies the saved original listed above.
+
+## What the paired check demonstrated
+
+The [fixture](../evidence/breath-01/3ccb3deb-087e-46bb-9891-dae52f99e18c/fixture.ts)
+used `floor(target / cycle) + 1`. That adds one cycle when the target is
+an exact multiple of the cycle. The [fixture report](../evidence/breath-01/3ccb3deb-087e-46bb-9891-dae52f99e18c/fixture.json)
+records four failed holdout cases.
+
+| Case ID | Failed rule |
+| --- | --- |
+| `exact-fit-min-unit` | Keep the exact duration at the minimum unit. |
+| `exact-fit-single-cycle` | Return one cycle for a one-cycle target. |
+| `exact-fit-half-second` | Keep the exact duration with a fractional unit. |
+| `exact-fit-max-endpoints` | Keep the exact duration at the upper bounds. |
+
+The live controller requires `holdout-mismatch` to proceed past the
+fixture check. The four IDs above are observed results. The controller
+does not enforce this exact list. The builder and controller use separate
+worktrees for logical separation. The worktree boundary provides no OS
+access control for the holdout files. See [the fixture gate](../factory.mjs#L289)
+and [the acceptance report](../evidence/breath-01/3ccb3deb-087e-46bb-9891-dae52f99e18c/attempt-1.json).
+
+Both artifact reports and the saved replay record the same SHA-256 values
+for the case files and controller files.
+
+| Shared input | SHA-256 |
+| --- | --- |
+| `public.json` | `83c5a9e46de67b73d725da406d21ae31dafd86799378d78adb4a9c0847348d97` |
+| `holdout.json` | `1a8a1429004ef2b86bae2ff110e81b03b3e02a1d91a05f3acef2f691eb68b208` |
+| `factory.mjs` | `6ca4ba71be519eddab931a390b3f2f8c70a621244d9a4631eda68c62279384b5` |
+| `adapters.mjs` | `38dbf7a3684153534558135be423d5eb2449c67b587bec0af23e52ee06e379ac` |
+| `checks.mjs` | `06e8a61edd783efb94b054481aea49b80e27b281c7012ffb11348f04e07f1745` |
+| `probe.mjs` | `96be4f124ea226a7b2b31c130369d4d0791cbf31248dfc1000d269caebc157a7` |
+| `process.mjs` | `fd6da1386b99fe915820aea40e78b4e4893abe256f012b820154d9551c0d0d61` |
+
+The [preparation report](../evidence/breath-01/1e45bc4d-b3bb-42d3-aaa8-2393b532ffec/run.json)
+records different hashes for `factory.mjs`, `adapters.mjs`, `checks.mjs`,
+and `process.mjs`. The recorded live and replay controller hashes match.
+Replay verifies the contract, manifest, cases, artifact hashes, and verdicts.
+Controller hash equality is a comparison of the reports.
+
+## Reproduce the saved checks
+
+From the factory root with Node.js 24 or newer, run:
+
+```sh
+node factory.mjs replay --store evidence/breath-01 \
+  --from 3ccb3deb-087e-46bb-9891-dae52f99e18c
+```
+
+The controller creates a new run and prints `REPRODUCED` and the new
+`index.html` path. The [saved replay dashboard](../evidence/breath-01/701c4acb-02f8-4075-9b59-f714fcac550d/index.html)
+belongs to the tracked run `701c4acb-02f8-4075-9b59-f714fcac550d`. A later
+check from a local clone of the publication export also reproduced both
+verdicts. The release flag remains `WAIT_FOR_HUMAN`.
