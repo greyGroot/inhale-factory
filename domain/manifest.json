@@ -1,0 +1,8 @@
+{
+  "id": "BREATH-01",
+  "owner": "Serhii Rumiantsev",
+  "baseCommit": "dfd80b81d550df646077d780e14aef39b8c6e64d",
+  "targetFile": "src/features/breathing/domain/calculate-breathing-timing.ts",
+  "exportName": "calculateBreathingTiming",
+  "defectFile": "known-defect.ts"
+}

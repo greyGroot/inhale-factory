@@ -1,0 +1,9 @@
+{
+  "limits": { "modelMs": 300000, "checkMs": 30000, "buildAttempts": 2 },
+  "roles": {
+    "planner": { "harness": "codex", "model": "gpt-6.2-sol", "effort": "high", "prompt": "prompts/planner.md" },
+    "testAuthor": { "harness": "agy", "model": "gemini-helium-high", "effort": "high", "prompt": "prompts/test-author.md" },
+    "builder": { "harness": "claude", "model": "claude-haiku-5-5", "effort": "high", "prompt": "prompts/builder.md" },
+    "reviewer": { "harness": "codex", "model": "gpt-6.2-sol", "effort": "high", "prompt": "prompts/reviewer.md" }
+  }
+}

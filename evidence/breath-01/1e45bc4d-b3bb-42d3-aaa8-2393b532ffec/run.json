@@ -1,0 +1,53 @@
+{
+  "id": "1e45bc4d-b3bb-42d3-aaa8-2393b532ffec",
+  "mode": "prepare",
+  "task": "BREATH-01",
+  "baseCommit": "dfd80b81d550df646077d780e14aef39b8c6e64d",
+  "started": "2026-12-27T10:30:48.208Z",
+  "contractSha256": "961de9d6a7d3c5f66daf639b53dcb0fdec55e148763af9896e272a493ab766e0",
+  "manifestSha256": "9abce108edd123bb77644ad427bde77397eb59a82f596ffc7c5326c24e024c1f",
+  "controllerSha256": {
+    "factory.mjs": "b7da32a698528c6e4e636311e3f867587d6dea03a330ace9ed8be57b7b808e48",
+    "adapters.mjs": "e4e8a2f619d0da1c50ba3b7b847b7854d1377a18cb55a50d7f812962af8536b1",
+    "checks.mjs": "31a44c68ee02b603a76f0effe0100eeb77339ee2dcd0c20af2b8173e99bd84a3",
+    "probe.mjs": "96be4f124ea226a7b2b31c130369d4d0791cbf31248dfc1000d269caebc157a7",
+    "process.mjs": "c2b76eb3e2a3e6498d960b7c90800ae7f915ff96f6bc868193502245560a3c26"
+  },
+  "configSha256": "7d74baf13bb45a59ce521953f60e411be32f7f78bbfcb435f999ff7160756431",
+  "stages": [
+    {
+      "role": "testAuthor",
+      "harness": "agy",
+      "model": "gemini-helium-high",
+      "effort": "high",
+      "prompt": "prompts/test-author.md",
+      "started": "2026-12-27T10:30:48.389Z",
+      "promptSha256": "b21d5329455a56c7e9b2746a504a238010763bb73730df88badcbf82a571e185",
+      "status": "completed",
+      "exitCode": 0,
+      "ms": 39374,
+      "cliVersion": "1.6.4",
+      "reportedModels": [],
+      "costUsd": null,
+      "reportedCostUsd": null,
+      "providerStatus": "SUCCESS",
+      "outputFields": [
+        "conversation_id",
+        "status",
+        "response",
+        "duration_seconds",
+        "num_turns",
+        "usage"
+      ],
+      "stdoutBytes": 7397
+    }
+  ],
+  "candidates": [],
+  "release": "WAIT_FOR_HUMAN",
+  "cases": {
+    "public": "83c5a9e46de67b73d725da406d21ae31dafd86799378d78adb4a9c0847348d97",
+    "holdout": "1a8a1429004ef2b86bae2ff110e81b03b3e02a1d91a05f3acef2f691eb68b208"
+  },
+  "verdict": "AWAITING_APPROVAL",
+  "finished": "2026-12-27T10:31:27.770Z"
+}

@@ -1,0 +1,154 @@
+[
+  {
+    "id": "public-example",
+    "args": [
+      5,
+      3
+    ],
+    "expected": {
+      "value": {
+        "phaseSeconds": [
+          3,
+          6,
+          3,
+          6
+        ],
+        "cycleSeconds": 18,
+        "cycleCount": 17,
+        "practiceSeconds": 306
+      }
+    },
+    "note": "Frozen task card example; 300 seconds rounds up to 17 cycles of 18 seconds."
+  },
+  {
+    "id": "half-second-rounds-up",
+    "args": [
+      2,
+      1.5
+    ],
+    "expected": {
+      "value": {
+        "phaseSeconds": [
+          1.5,
+          3,
+          1.5,
+          3
+        ],
+        "cycleSeconds": 9,
+        "cycleCount": 14,
+        "practiceSeconds": 126
+      }
+    },
+    "note": "Half-second unit with non-exact fit; 120 seconds rounds up to 14 cycles of 9 seconds."
+  },
+  {
+    "id": "min-minutes-rounds-up",
+    "args": [
+      1,
+      4
+    ],
+    "expected": {
+      "value": {
+        "phaseSeconds": [
+          4,
+          8,
+          4,
+          8
+        ],
+        "cycleSeconds": 24,
+        "cycleCount": 3,
+        "practiceSeconds": 72
+      }
+    },
+    "note": "Minimum whole minutes with non-exact fit; 60 seconds rounds up to 3 cycles of 24 seconds."
+  },
+  {
+    "id": "max-minutes-rounds-up",
+    "args": [
+      30,
+      3.5
+    ],
+    "expected": {
+      "value": {
+        "phaseSeconds": [
+          3.5,
+          7,
+          3.5,
+          7
+        ],
+        "cycleSeconds": 21,
+        "cycleCount": 86,
+        "practiceSeconds": 1806
+      }
+    },
+    "note": "Maximum whole minutes with half-second unit and non-exact fit; 1800 seconds rounds up to 86 cycles of 21 seconds."
+  },
+  {
+    "id": "minutes-below-range",
+    "args": [
+      0,
+      3
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "Requested minutes below minimum of 1."
+  },
+  {
+    "id": "minutes-not-whole",
+    "args": [
+      2.5,
+      3
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "Requested minutes must be a whole number."
+  },
+  {
+    "id": "unit-below-range",
+    "args": [
+      5,
+      0.5
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "Seconds per unit below minimum of 1."
+  },
+  {
+    "id": "unit-invalid-step",
+    "args": [
+      5,
+      2.25
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "Seconds per unit must use half-second steps."
+  },
+  {
+    "id": "minutes-nan",
+    "args": [
+      {
+        "$number": "NaN"
+      },
+      3
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "Non-finite NaN requested minutes."
+  },
+  {
+    "id": "unit-wrong-type",
+    "args": [
+      5,
+      "3"
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "String seconds per unit must not be coerced."
+  }
+]

@@ -1,0 +1,223 @@
+[
+  {
+    "id": "exact-fit-min-unit",
+    "args": [
+      1,
+      1
+    ],
+    "expected": {
+      "value": {
+        "phaseSeconds": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "cycleSeconds": 6,
+        "cycleCount": 10,
+        "practiceSeconds": 60
+      }
+    },
+    "note": "Lower endpoints exact fit; 60 seconds fits 10 cycles of 6 seconds exactly."
+  },
+  {
+    "id": "exact-fit-single-cycle",
+    "args": [
+      1,
+      10
+    ],
+    "expected": {
+      "value": {
+        "phaseSeconds": [
+          10,
+          20,
+          10,
+          20
+        ],
+        "cycleSeconds": 60,
+        "cycleCount": 1,
+        "practiceSeconds": 60
+      }
+    },
+    "note": "Single-cycle exact fit at minimum minutes and maximum unit; 60 seconds equals 1 cycle of 60 seconds."
+  },
+  {
+    "id": "exact-fit-half-second",
+    "args": [
+      3,
+      1.5
+    ],
+    "expected": {
+      "value": {
+        "phaseSeconds": [
+          1.5,
+          3,
+          1.5,
+          3
+        ],
+        "cycleSeconds": 9,
+        "cycleCount": 20,
+        "practiceSeconds": 180
+      }
+    },
+    "note": "Half-second unit exact fit; 180 seconds fits 20 cycles of 9 seconds exactly."
+  },
+  {
+    "id": "exact-fit-max-endpoints",
+    "args": [
+      30,
+      10
+    ],
+    "expected": {
+      "value": {
+        "phaseSeconds": [
+          10,
+          20,
+          10,
+          20
+        ],
+        "cycleSeconds": 60,
+        "cycleCount": 30,
+        "practiceSeconds": 1800
+      }
+    },
+    "note": "Upper endpoints exact fit; 1800 seconds fits 30 cycles of 60 seconds exactly."
+  },
+  {
+    "id": "high-half-second-rounds-up",
+    "args": [
+      10,
+      9.5
+    ],
+    "expected": {
+      "value": {
+        "phaseSeconds": [
+          9.5,
+          19,
+          9.5,
+          19
+        ],
+        "cycleSeconds": 57,
+        "cycleCount": 11,
+        "practiceSeconds": 627
+      }
+    },
+    "note": "Largest half-second unit below 10; 600 seconds rounds up to 11 cycles of 57 seconds."
+  },
+  {
+    "id": "minutes-above-range",
+    "args": [
+      31,
+      3
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "Requested minutes above maximum of 30."
+  },
+  {
+    "id": "minutes-negative",
+    "args": [
+      -1,
+      3
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "Negative requested minutes."
+  },
+  {
+    "id": "unit-above-range",
+    "args": [
+      5,
+      10.5
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "Seconds per unit above maximum of 10."
+  },
+  {
+    "id": "unit-off-half-step",
+    "args": [
+      5,
+      2.2
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "Decimal seconds per unit not aligned to a half-second step."
+  },
+  {
+    "id": "minutes-infinity",
+    "args": [
+      {
+        "$number": "Infinity"
+      },
+      3
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "Non-finite positive Infinity requested minutes."
+  },
+  {
+    "id": "unit-negative-infinity",
+    "args": [
+      5,
+      {
+        "$number": "-Infinity"
+      }
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "Non-finite negative Infinity seconds per unit."
+  },
+  {
+    "id": "unit-nan",
+    "args": [
+      5,
+      {
+        "$number": "NaN"
+      }
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "Non-finite NaN seconds per unit."
+  },
+  {
+    "id": "minutes-string-type",
+    "args": [
+      "5",
+      3
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "String requested minutes must not be coerced."
+  },
+  {
+    "id": "minutes-boolean-type",
+    "args": [
+      true,
+      3
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "Boolean requested minutes must not be coerced to 1."
+  },
+  {
+    "id": "unit-null-type",
+    "args": [
+      5,
+      null
+    ],
+    "expected": {
+      "error": "RangeError"
+    },
+    "note": "Null seconds per unit must be rejected."
+  }
+]

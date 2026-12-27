@@ -1,0 +1,201 @@
+{
+  "id": "3ccb3deb-087e-46bb-9891-dae52f99e18c",
+  "mode": "run",
+  "task": "BREATH-01",
+  "baseCommit": "dfd80b81d550df646077d780e14aef39b8c6e64d",
+  "started": "2026-12-27T12:16:39.473Z",
+  "contractSha256": "961de9d6a7d3c5f66daf639b53dcb0fdec55e148763af9896e272a493ab766e0",
+  "manifestSha256": "9abce108edd123bb77644ad427bde77397eb59a82f596ffc7c5326c24e024c1f",
+  "controllerSha256": {
+    "factory.mjs": "6ca4ba71be519eddab931a390b3f2f8c70a621244d9a4631eda68c62279384b5",
+    "adapters.mjs": "38dbf7a3684153534558135be423d5eb2449c67b587bec0af23e52ee06e379ac",
+    "checks.mjs": "06e8a61edd783efb94b054481aea49b80e27b281c7012ffb11348f04e07f1745",
+    "probe.mjs": "96be4f124ea226a7b2b31c130369d4d0791cbf31248dfc1000d269caebc157a7",
+    "process.mjs": "fd6da1386b99fe915820aea40e78b4e4893abe256f012b820154d9551c0d0d61"
+  },
+  "configSha256": "7d74baf13bb45a59ce521953f60e411be32f7f78bbfcb435f999ff7160756431",
+  "stages": [
+    {
+      "name": "fixture/public",
+      "status": "completed",
+      "passed": 10,
+      "total": 10,
+      "ms": 48,
+      "failed": []
+    },
+    {
+      "name": "fixture/holdout",
+      "status": "completed",
+      "passed": 11,
+      "total": 15,
+      "ms": 47,
+      "failed": [
+        "exact-fit-min-unit",
+        "exact-fit-single-cycle",
+        "exact-fit-half-second",
+        "exact-fit-max-endpoints"
+      ]
+    },
+    {
+      "role": "builder",
+      "harness": "claude",
+      "model": "claude-haiku-5-5",
+      "effort": "high",
+      "prompt": "prompts/builder.md",
+      "started": "2026-12-27T12:16:39.635Z",
+      "promptSha256": "f6552197cdbdddde28082a47a2b3c308b9810e84acc0d89da9398f9c88f4bd62",
+      "status": "completed",
+      "exitCode": 0,
+      "ms": 50758,
+      "cliVersion": "2.1.358 (Claude Code)",
+      "reportedModels": [
+        "claude-haiku-5-5"
+      ],
+      "costUsd": null,
+      "reportedCostUsd": 0.011084819999999999,
+      "providerStatus": null,
+      "outputFields": [
+        "duration_api_ms",
+        "stop_reason",
+        "session_id",
+        "total_cost_usd",
+        "usage",
+        "modelUsage",
+        "permission_denials",
+        "terminal_reason",
+        "fast_mode_state",
+        "fast_mode_disabled_reason",
+        "subagent_stats",
+        "safety_stops",
+        "is_error",
+        "num_turns",
+        "subtype",
+        "api_error_status",
+        "result",
+        "ttft_ms",
+        "type",
+        "duration_ms",
+        "uuid",
+        "tool_calls",
+        "ttft_stream_ms",
+        "time_to_request_ms",
+        "first_content_frame_ms",
+        "queued_turn_count",
+        "result_index",
+        "credential_expires_at"
+      ],
+      "stdoutBytes": 4033
+    },
+    {
+      "name": "attempt-1/public",
+      "status": "completed",
+      "passed": 10,
+      "total": 10,
+      "ms": 69,
+      "failed": []
+    },
+    {
+      "name": "attempt-1/holdout",
+      "status": "completed",
+      "passed": 15,
+      "total": 15,
+      "ms": 53,
+      "failed": []
+    },
+    {
+      "role": "reviewer",
+      "harness": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "prompt": "prompts/reviewer.md",
+      "started": "2026-12-27T12:17:30.595Z",
+      "promptSha256": "577a8d14d3e2c1c6bc2a9705223df3390b167906556379b0934f255052c7facd",
+      "status": "completed",
+      "exitCode": 0,
+      "ms": 145100,
+      "cliVersion": "codex-cli 0.180.0",
+      "reportedModels": [],
+      "costUsd": null,
+      "reportedCostUsd": null,
+      "providerStatus": null,
+      "outputFields": [],
+      "stdoutBytes": 67773
+    }
+  ],
+  "candidates": [
+    {
+      "name": "fixture",
+      "path": "fixture.ts",
+      "sha256": "32a4256c5ebe00bbacbd3c7a9273caff51b1ceeaefff738e8e443f4260901179",
+      "verdict": "REJECTED",
+      "groups": [
+        {
+          "name": "public",
+          "status": "completed",
+          "passed": 10,
+          "total": 10,
+          "ms": 48,
+          "failed": []
+        },
+        {
+          "name": "holdout",
+          "status": "completed",
+          "passed": 11,
+          "total": 15,
+          "ms": 47,
+          "failed": [
+            "exact-fit-min-unit",
+            "exact-fit-single-cycle",
+            "exact-fit-half-second",
+            "exact-fit-max-endpoints"
+          ]
+        }
+      ],
+      "reason": "holdout-mismatch",
+      "evidence": "fixture.json"
+    },
+    {
+      "name": "attempt-1",
+      "path": "attempt-1.ts",
+      "sha256": "8f279f3e482776de06c0ed9d9ac983a6e8775677dd7899b5200edc2397b010d6",
+      "patch": "attempt-1.diff",
+      "patchSha256": "be3ec45a9a64babf87b22a40ba66ac495e0b486d5360458e4df384b0fc08d952",
+      "verdict": "ACCEPTED",
+      "groups": [
+        {
+          "name": "public",
+          "status": "completed",
+          "passed": 10,
+          "total": 10,
+          "ms": 69,
+          "failed": []
+        },
+        {
+          "name": "holdout",
+          "status": "completed",
+          "passed": 15,
+          "total": 15,
+          "ms": 53,
+          "failed": []
+        }
+      ],
+      "evidence": "attempt-1.json"
+    }
+  ],
+  "release": "WAIT_FOR_HUMAN",
+  "prepared": {
+    "id": "1e45bc4d-b3bb-42d3-aaa8-2393b532ffec",
+    "sha256": "70211ab999ad4ed0b41c4c5dd1e3cb18315387c4c76e394d583112a2fe8a730a"
+  },
+  "cases": {
+    "public": "83c5a9e46de67b73d725da406d21ae31dafd86799378d78adb4a9c0847348d97",
+    "holdout": "1a8a1429004ef2b86bae2ff110e81b03b3e02a1d91a05f3acef2f691eb68b208"
+  },
+  "review": {
+    "status": "recorded",
+    "path": "review.md",
+    "sha256": "5fb9e798278374db5dae0ffeb7bf4934a13536dba4f65424ea4cf76044229228"
+  },
+  "verdict": "ACCEPTED",
+  "finished": "2026-12-27T12:19:55.698Z"
+}
